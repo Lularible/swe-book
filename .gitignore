@@ -1,0 +1,14 @@
+# eng-lite build artifacts
+eng-lite/build/
+
+# gcov / gcovr instrumentation files
+*.gcda
+*.gcno
+*.gcov
+*_runner.gcda.*
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store

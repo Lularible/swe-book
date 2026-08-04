@@ -1,0 +1,59 @@
+name: eng-lite CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc cppcheck
+          pip3 install --user gcovr
+          sudo gem install ceedling -v 0.31.1
+
+      - name: Build
+        run: make all
+
+      - name: Static Analysis
+        run: make check
+
+      - name: Unit Tests
+        run: make test
+
+      - name: Coverage
+        run: make coverage
+
+      - name: Traceability Check
+        run: make trace
+
+      - name: Upload Coverage Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: build/coverage/
+
+      - name: Upload Traceability Matrix
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traceability-matrix
+          path: build/traceability.csv
+
+  # TEACHING: In production, add a HIL job here that:
+  #   1. Cross-compiles the firmware for the target ECU
+  #   2. Deploys the ELF to a HIL rack
+  #   3. Runs the smoke-test suite on real hardware
+  #   4. Reports results back to this CI dashboard

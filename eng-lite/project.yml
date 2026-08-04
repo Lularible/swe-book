@@ -1,0 +1,75 @@
+# Ceedling Project Configuration for eng-lite
+#
+# This tells Ceedling where the source, test, and include files live.
+# Ceedling compiles the .c files under :source/:test, links them with
+# Unity (the test framework), and runs the resulting binary.
+#
+# TEACHING: In production you would also configure CMock for mock
+# generation and add plugin entries for gcov/lcov.
+
+:project:
+  :use_exceptions: FALSE
+  :use_test_preprocessor: TRUE
+  :use_auxiliary_dependencies: TRUE
+  :build_root: build
+  :test_file_prefix: test_
+  :which_ceedling: gem
+  :ceedling_version: 0.31.1
+  :default_tasks:
+    - test:all
+
+:extension:
+  :executable: .out
+
+:paths:
+  :test:
+    - +:tests/**
+  :source:
+    - src/
+  :include:
+    - include/
+
+:defines:
+  :common: &common_defines []
+  :test:
+    - *common_defines
+    - TEST
+  :test_preprocess:
+    - *common_defines
+    - TEST
+
+:cmock:
+  :mock_prefix: mock_
+  :when_no_prototypes: :warn
+  :enforce_strict_ordering: TRUE
+  :plugins:
+    - :ignore
+    - :callback
+  :treat_as:
+    uint8:    HEX8
+    uint16:   HEX16
+    uint32:   UINT32
+    int8:     INT8
+    bool:     UINT8
+
+:plugins:
+  :load_paths:
+    - "#{Ceedling.load_path}"
+  :enabled:
+    - gcov
+
+:gcov:
+  :html_report_type: detailed
+
+:flags:
+  :compile:
+    :test:
+      - -std=c99
+      - -pedantic
+      - -Wall
+      - -Wextra
+      - -Werror
+      - -Wshadow
+  :link:
+    :test:
+      - -lm

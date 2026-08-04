@@ -1,0 +1,22 @@
+// eng-lite Cppcheck Suppression File
+//
+// Format:  <suppress_id>:<file_path>
+//
+// Each suppression represents an explicit engineering decision —
+// not a shortcut.  In ISO 26262 parlance, each entry corresponds
+// to a Deviation Record that must be justified with a safety analysis.
+//
+// TEACHING:  In production, this file lives alongside the safety
+// case and is reviewed at every functional-safety assessment.
+
+// Deviation History:
+//
+// unusedFunction:src/main.c — RETIRED
+//   Older Cppcheck versions (under --enable=all) flagged main() as
+//   "unused" because the call chain from _start/__libc_start_main is
+//   not statically traceable.  Cppcheck 1.90+ no longer reports this
+//   in multi-file mode, so keeping the entry produced an
+//   "unmatchedSuppression" warning that failed the CI gate.
+//   The suppression was therefore removed; the deviation rationale is
+//   preserved here for traceability.  Re-add with a fresh record if a
+//   Cppcheck upgrade re-introduces the finding.
