@@ -16,12 +16,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Pin Ruby 2.7: ceedling 0.31.1 uses File.exists?, removed in Ruby 3.2.
+      # Ubuntu-latest defaults to Ruby 3.2, which would crash at test time.
+      # Keep the same Ruby as the book/README recommend for local users.
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '2.7'
+
       - name: Install Dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc cppcheck
           pip3 install --user gcovr
-          sudo gem install ceedling -v 0.31.1
+          gem install ceedling -v 0.31.1
 
       - name: Build
         working-directory: eng-lite
