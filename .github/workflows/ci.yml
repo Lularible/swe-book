@@ -24,18 +24,23 @@ jobs:
           sudo gem install ceedling -v 0.31.1
 
       - name: Build
+        working-directory: eng-lite
         run: make all
 
       - name: Static Analysis
+        working-directory: eng-lite
         run: make check
 
       - name: Unit Tests
+        working-directory: eng-lite
         run: make test
 
       - name: Coverage
+        working-directory: eng-lite
         run: make coverage
 
       - name: Traceability Check
+        working-directory: eng-lite
         run: make trace
 
       - name: Upload Coverage Report
@@ -43,14 +48,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: coverage-report
-          path: build/coverage/
+          path: eng-lite/build/coverage/
 
       - name: Upload Traceability Matrix
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: traceability-matrix
-          path: build/traceability.csv
+          path: eng-lite/build/traceability.csv
 
   # TEACHING: In production, add a HIL job here that:
   #   1. Cross-compiles the firmware for the target ECU
