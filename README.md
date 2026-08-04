@@ -1,5 +1,7 @@
 # 汽车嵌入式软件工程——用建筑学隐喻讲工程化
 
+[![CI](https://github.com/Lularible/swe-book/actions/workflows/ci.yml/badge.svg)](https://github.com/Lularible/swe-book/actions/workflows/ci.yml)
+
 一本从工程化思维讲到 CI 流水线、从架构原则讲到亲手搭建工具链的技术书。全程用"建筑工地"作比喻：模块是砖块，接口是门窗，CI 是施工流水线，需求追溯是事故调查的证据链。
 
 
