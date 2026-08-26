@@ -2,8 +2,10 @@
 
 [![CI](https://github.com/Lularible/swe-book/actions/workflows/ci.yml/badge.svg)](https://github.com/Lularible/swe-book/actions/workflows/ci.yml)
 
-一本从工程化思维讲到 CI 流水线、从架构原则讲到亲手搭建工具链的技术书。全程用"建筑工地"作比喻：模块是砖块，接口是门窗，CI 是施工流水线，需求追溯是事故调查的证据链。
+一本从工程化思维讲到 CI 流水线、从架构原则讲到亲手搭建工具链的技术书。全程用“建筑工地”作比喻：模块是砖块，接口是门窗，CI 是施工流水线，需求追溯是事故调查的证据链。
 
+## 在线阅读
+[📖 在线浏览本书](https://web-l.github.io/lularible-books/swe-book/index.html)
 
 ## 这本书讲了什么
 
@@ -58,7 +60,7 @@ build/traceability.csv
 
 ## 姊妹篇
 
-本书是**汽车电子七部曲系列**中的"工程方法论"卷，聚焦"如何把代码组织成一个可持续交付的工程系统"：
+本书是**汽车电子七部曲系列**中的“工程方法论”卷，聚焦“如何把代码组织成一个可持续交付的工程系统”：
 
 - **[从沙子到车辙——一个工程师的理解](https://github.com/Lularible/from-sand-to-ruts)** — 系列总纲，构建完整的知识骨架
 - **[PTP 技术书——从思想实验到协议实现](https://github.com/Lularible/ptp-book)** — 时间同步协议
@@ -67,7 +69,7 @@ build/traceability.csv
 - **[UDS 技术书——从望闻问切到UDS协议实现](https://github.com/Lularible/uds-book)** — UDS 诊断协议
 - **[功能安全——ISO 26262分析与代码实现](https://github.com/Lularible/safety-book-iso26262)** — 功能安全技术书
 
-如果你在系列其他书中读到某段代码、某条规则、某个构建细节，想知道"这背后的工程纪律是什么"，大概率在本册能找到答案。
+如果你在系列其他书中读到某段代码、某条规则、某个构建细节，想知道“这背后的工程纪律是什么”，大概率在本册能找到答案。
 
 ## 致谢
 
