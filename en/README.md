@@ -14,7 +14,7 @@ An open-source technical book that starts from engineering mindset, goes through
 
 ## What This Book Covers
 
-The book has 39 sections in five chapters, plus a glossary:
+The book has 39 sections in five chapters:
 
 - **Chapter 1 (6 sections):** From gravel to foundation — the engineering mindset.
 - **Chapter 2 (11 sections):** Bricks, beams, doors, and windows — architecture and design principles.
@@ -77,10 +77,6 @@ The book has 39 sections in five chapters, plus a glossary:
 - [5.4 Unit Testing: Ceedling and Coverage Reports](chapters/5.4-Unit-Testing-Ceedling-and-Coverage-Reports.md)
 - [5.5 The CI Pipeline: Fully Automated from Push to Report](chapters/5.5-The-CI-Pipeline-Fully-Automated-from-Push-to-Report.md)
 - [5.6 Requirements Traceability: Automating from @req to Matrix](chapters/5.6-Requirements-Traceability-Automating-from-req-to-Matrix.md)
-
-### Glossary
-
-- [Glossary Index](chapters/glossary.md)
 
 ## Quick Start
 
