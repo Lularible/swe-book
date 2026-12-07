@@ -60,6 +60,15 @@
 
 :gcov:
   :html_report_type: detailed
+  # Newer gcovr releases removed --branches and renamed --sort-percentage.
+  # Ceedling 0.31.1 passes both by default, so turn them off here. Neither
+  # option changes the detailed HTML report's content.
+  :gcovr:
+    :branches: FALSE
+    :sort_percentage: FALSE
+  # main.c is the demo entry point, not exercised by unit tests.
+  :uncovered_ignore_list:
+    - src/main.c
 
 :flags:
   :compile:
