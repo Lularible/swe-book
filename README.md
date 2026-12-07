@@ -4,6 +4,12 @@
 
 一本从工程化思维讲到 CI 流水线、从架构原则讲到亲手搭建工具链的技术书。全程用“建筑工地”作比喻：模块是砖块，接口是门窗，CI 是施工流水线，需求追溯是事故调查的证据链。
 
+<p align="center">
+  <a href="README.md"><img src="assets/lang-zh-active.svg" alt="中文" height="30"></a>&nbsp;&nbsp;&nbsp;<a href="en/README.md"><img src="assets/lang-en.svg" alt="English" height="30"></a>
+</p>
+
+> 🌐 English version: [swe-book (EN)](en/README.md)。English chapters live in [`en/chapters/`](en/chapters/)。
+
 ## 在线阅读
 [📖 在线浏览本书](https://web-l.github.io/lularible-books/swe-book/index.html)
 
